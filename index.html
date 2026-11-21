@@ -1,20 +1,77 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Flujo de Liquidez | Arte Generativo</title>
-  <link rel="stylesheet" href="css/style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quetza Prism — Arte Generativo de Liquidez</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <!-- Librería p5.js -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.4/p5.min.js"></script>
 </head>
 <body>
-  <div id="controles">
-    <select id="selector-activo" aria-label="Seleccionar activo"></select>
-    <button id="btn-limpiar" title="Reiniciar lienzo">Limpiar</button>
+  <!-- Contenedor donde p5.js montará el lienzo a pantalla completa -->
+  <main id="canvas-container"></main>
+
+  <!-- Capa superior de interfaz (HUD) -->
+  <div id="hud-layer" class="hud-layer">
+    <header class="hud-top">
+      <!-- Bloque Izquierdo: Precio Hero y Variación -->
+      <div class="hero-metrics">
+        <div class="pair-row">
+          <span class="live-dot" id="live-dot"></span>
+          <span class="pair-title" id="pair-label">NEAR / USDT</span>
+          <span class="price-change" id="price-change">0.00%</span>
+        </div>
+        <div class="hero-price" id="hero-price">$0.000</div>
+      </div>
+
+      <!-- Bloque Derecho: Sentimiento del Mercado -->
+      <div class="sentiment-panel">
+        <div class="sentiment-badge tone-neutral" id="sentiment-badge">
+          <span class="sentiment-indicator"></span>
+          <span id="sentiment-label">Conectando...</span>
+        </div>
+        <p class="sentiment-desc" id="sentiment-desc">
+          Esperando flujo de órdenes en vivo
+        </p>
+        <div class="delta-bar-wrapper" title="Balance Compras vs Ventas (5s)">
+          <div class="delta-bar-fill" id="delta-bar-fill"></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Barra Flotante Inferior: Selector de Par y Modos Visuales -->
+    <footer class="hud-bottom">
+      <div class="control-dock">
+        <!-- Selector de Activo -->
+        <select id="symbol-selector" class="symbol-select" aria-label="Seleccionar par">
+          <option value="NEARUSDT" selected>NEAR/USDT</option>
+          <option value="BTCUSDT">BTC/USDT</option>
+          <option value="ETHUSDT">ETH/USDT</option>
+          <option value="SOLUSDT">SOL/USDT</option>
+        </select>
+
+        <div class="divider"></div>
+
+        <!-- Selector de los 3 Modos -->
+        <div class="mode-group" role="group" aria-label="Modos de visualización">
+          <button class="mode-btn active" data-mode="flow">Flujo</button>
+          <button class="mode-btn" data-mode="mosaic">Mosaico</button>
+          <button class="mode-btn" data-mode="pulse">Pulso</button>
+        </div>
+      </div>
+    </footer>
   </div>
 
-  <!-- Módulos en orden de dependencia -->
-  <script src="js/config.js"></script>
+  <!-- Botón flotante para Modo Galería (siempre accesible) -->
+  <button id="toggle-hud-btn" class="gallery-toggle" title="Ocultar / Mostrar interfaz">
+    <span id="toggle-hud-icon">◉</span>
+  </button>
+
+  <!-- Scripts de la aplicación -->
   <script src="js/marketStream.js"></script>
   <script src="js/sketch.js"></script>
 </body>
